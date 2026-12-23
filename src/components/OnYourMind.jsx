@@ -1,18 +1,8 @@
 import React from "react";
 import { useState, useEffect } from "react";
-const OnYourMind = () => {
-  const [data, setData] = useState([]);
+const OnYourMind = ({ data }) => {
   const [next, setNext] = useState(0);
-  const fetchData = async () => {
-    const bodyData = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=18.9690247&lng=72.8205292&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING",
-    );
-    const result = await bodyData.json();
-    // console.log(result);
-    const cared = result?.data?.cards[0]?.card?.card?.imageGridCards?.info;
-    // console.log(cared);
-    setData(cared);
-  };
+
   const handlePrev = () => {
     setNext((prev) => (next >= 0 ? 0 : prev + 41));
     console.log(next);
@@ -21,9 +11,7 @@ const OnYourMind = () => {
     setNext((prev) => (next <= -164 ? -164 : prev - 41));
     console.log(next);
   };
-  useEffect(() => {
-    fetchData();
-  }, []);
+
   return (
     <div className="shadow-sm overflow-hidden">
       {" "}

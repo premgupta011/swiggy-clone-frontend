@@ -1,37 +1,21 @@
 import React, { useState, useEffect } from "react";
 import Card from "./Card";
 
-const TopRestaurants = () => {
-  const [data, setData] = useState([]);
+const TopRestaurants = ({ data, title }) => {
   const [next, setNext] = useState(0);
-  const [title, setTitle] = useState("");
-  const fetchData = async () => {
-    const bodyData = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=18.9690247&lng=72.8205292&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING",
-    );
-    const result = await bodyData.json();
-    // console.log(result);
-    const cared =
-      result?.data?.cards[1]?.card.card?.gridElements?.infoWithStyle
-        ?.restaurants;
-    console.log(
-      result?.data?.cards[1]?.card.card?.gridElements?.infoWithStyle
-        ?.restaurants,
-    );
-    setTitle(result?.data?.cards[1]?.card.card?.header.title);
-    setData(cared);
-  };
+  //   console.log(data);
+
   const handlePrev = () => {
     setNext((prev) => (next >= 0 ? 0 : prev + 41));
     console.log(next);
   };
   const handleNext = () => {
-    setNext((prev) => (next <= -460 ? -460 : prev - 41));
+    setNext((prev) => (next <= -400 ? -460 : prev - 41));
     console.log(next);
   };
-  useEffect(() => {
-    fetchData();
-  }, []);
+  //   useEffect(() => {
+  //     fetchData();
+  //   }, []);
   return (
     <div className="mt-20 overflow-hidden  h-120 shadow-lg">
       <div className="flex justify-between">
@@ -44,18 +28,23 @@ const TopRestaurants = () => {
             className="rounded-4xl bg-[#D6D8D9] w-8 flex justify-center items-center hover:cursor-pointer"
             style={{ backgroundColor: next >= 0 ? "#E9EAEA" : "" }}
           >
-            <i class="fi fi-rr-angle-left"></i>
+            <i className="fi fi-rr-angle-left"></i>
           </div>
           <div
             onClick={handleNext}
             className="rounded-4xl bg-[#D6D8D9] w-8 flex justify-center items-center hover:cursor-pointer"
-            style={{ backgroundColor: next <= -420 ? "#E9EAEA" : "" }}
+            style={{ backgroundColor: next <= -400 ? "#E9EAEA" : "" }}
           >
-            <i class="fi fi-rr-angle-right"></i>
+            <i className="fi fi-rr-angle-right"></i>
           </div>
         </div>
       </div>
-      <Card data={data} next={next} />
+      <div
+        className={`flex mt-4 transition-all duration-300 gap-10  `}
+        style={{ transform: `translateX(${next}%)` }}
+      >
+        <Card data={data} next={next} />
+      </div>
     </div>
   );
 };

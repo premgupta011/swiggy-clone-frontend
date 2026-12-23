@@ -2,7 +2,7 @@ import React from "react";
 
 const Head = () => {
   return (
-    <div className="w-full h-20 shadow-xl flex justify-center items-center">
+    <div className="w-full h-20 shadow-xl flex justify-center items-center sticky top-0 z-50 bg-white ">
       <div className="content flex justify-between items-center w-[80%] h-full ">
         <div className="left flex items-center justify-center gap-7 ">
           <div className="logo w-12  rounded-2xl ">
