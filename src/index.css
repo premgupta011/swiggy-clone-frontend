@@ -1,2 +1,5 @@
 @import "tailwindcss";
 @import "@flaticon/flaticon-uicons/css/all/all.css";
+html {
+  overflow-y: scroll;
+}

@@ -3,7 +3,7 @@ import Card from "./Card";
 
 const TopRestaurants = ({ data, title }) => {
   const [next, setNext] = useState(0);
-  //   console.log(data);
+  // console.log(data);
 
   const handlePrev = () => {
     setNext((prev) => (next >= 0 ? 0 : prev + 41));
@@ -43,7 +43,7 @@ const TopRestaurants = ({ data, title }) => {
         className={`flex mt-4 transition-all duration-300 gap-10  `}
         style={{ transform: `translateX(${next}%)` }}
       >
-        <Card data={data} next={next} />
+        <Card data={data} next={next} className="flex" />
       </div>
     </div>
   );

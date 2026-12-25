@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import OnYourMind from "./OnYourMind";
 import TopRestaurants from "./TopRestaurants";
 import OnlineRestaurants from "./OnlineRestaurants";
+import { useNavigate } from "react-router-dom";
 
 const Body = () => {
   const [data, setData] = useState([]);
@@ -11,9 +12,12 @@ const Body = () => {
   const [onlineRestaurant, setOnlineRestaurant] = useState([]);
   const bodyData = async () => {
     const allData = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=18.9690247&lng=72.8205292&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING",
+      // "https://www.swiggy.com/dapi/restaurants/list/v5?lat=21.2081914&lng=81.375872501&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING",
+      // "https://www.swiggy.com/dapi/restaurants/list/v5?lat=18.9690247&lng=72.8205292&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING",
+      `https://foodfire.onrender.com/api/restaurants?lat=21.2081914&lng=81.375872501&page_type=DESKTOP_WEB_LISTING`,
     );
     const result = await allData.json();
+    console.log(result);
     setData(result);
     // console.log(
     //   result?.data?.cards[1]?.card.card?.gridElements?.infoWithStyle
