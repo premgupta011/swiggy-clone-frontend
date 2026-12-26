@@ -17,7 +17,7 @@ const Body = () => {
       `https://foodfire.onrender.com/api/restaurants?lat=21.2081914&lng=81.375872501&page_type=DESKTOP_WEB_LISTING`,
     );
     const result = await allData.json();
-    console.log(result);
+    // console.log(result);
     setData(result);
     // console.log(
     //   result?.data?.cards[1]?.card.card?.gridElements?.infoWithStyle

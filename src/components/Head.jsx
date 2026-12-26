@@ -44,10 +44,6 @@ const Head = () => {
               <i className="fi fi-rr-user pt-0.5"></i>
               <p>Sign In</p>
             </div>
-            {/* <p>Seach</p>
-          <p>Offers</p>
-          <p>Help</p>
-          <p>Sign In</p> */}
           </div>
         </div>
       </div>

@@ -2,13 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const Card = ({ data, next }) => {
-  console.log(data);
+  // console.log(data)
   return (
     <>
       {data.map((item) => {
+        // console.log(item.cta.link.split("/").at(-1));
         return (
           <Link
-            to={`/restaurantmenu/${item.info.id}`}
+            to={`/restaurantmenu/${item.cta.link.split("/")[5]}`}
             state={{ restaurant: item }}
           >
             <div className="shrink-0 w-60 h-100 hover:scale-95 transition-all duration-300 hover:cursor-pointer ">
