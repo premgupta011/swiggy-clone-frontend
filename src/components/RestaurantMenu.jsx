@@ -2,13 +2,14 @@ import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Card from "./Card";
 import Discount from "./Discount";
+import MenuCard from "./MenuCard";
 const RestaurantMenu = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const redirectToHome = () => {
     navigate("/");
   };
-  console.log(id.split("-").at(-1).slice(4, 9));
+  // console.log(id.split("-").at(-1).slice(4, 9));
   const [menuData, setMenuData] = useState([]);
   const [resInfo, setResInfo] = useState([]);
   const [discountData, setDiscountData] = useState([]);
@@ -19,20 +20,20 @@ const RestaurantMenu = () => {
       `https://foodfire.onrender.com/api/menu?page-type=REGULAR_MENU&complete-menu=true&lat=21.1702401&lng=72.83106070000001&&submitAction=ENTER&restaurantId=${realId}`,
     );
     const res = await allData.json();
-    console.log(res);
-    // const actualData =
-    //   res?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards.card.filter(
-    //     (each) => {
-    //       each.itemCard ? true : false;
-    //     },
-    //   );
-    console.log(res?.data);
-    setMenuData(res?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards);
+    // console.log(res);
+    let actualData =
+      res?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards.filter(
+        (each) => {
+          return each.card.card.itemCards;
+        },
+      );
+    // console.log(actualData);
+    setMenuData(actualData);
     setResInfo(res?.data?.cards[2]?.card?.card?.info);
     setDiscountData(
       res?.data?.cards[3]?.card?.card?.gridElements?.infoWithStyle?.offers,
     );
-    console.log(res?.data?.cards[2]?.card?.card?.info);
+    // console.log(res?.data?.cards[2]?.card?.card?.info);
   }
   useEffect(() => {
     fetchData();
@@ -44,12 +45,13 @@ const RestaurantMenu = () => {
 
   const handlePrev = () => {
     setNext((prev) => (next >= 0 ? 0 : prev + 41));
-    console.log(next);
+    // console.log(next);
   };
   const handleNext = () => {
     setNext((prev) => (next <= -164 ? -164 : prev - 41));
-    console.log(next);
+    // console.log(next);
   };
+  const [currIndex, setCurrIndex] = useState(0);
 
   return (
     <div className="main w-full h-screen p-10">
@@ -226,6 +228,20 @@ const RestaurantMenu = () => {
               className="w-full h-10 p-3 border border-slate-200 bg-slate-200 rounded-xl focus:outline-none text-center read-only"
             />
             <i className="fi fi-rr-search pt-0.5 relative right-7 top-1.5"></i>
+          </div>
+          <div className="accordians">
+            {menuData.map(
+              (
+                {
+                  card: {
+                    card: { title, itemCards },
+                  },
+                },
+                i,
+              ) => (
+                <MenuCard title={title} itemCards={itemCards} />
+              ),
+            )}
           </div>
         </div>
       </div>

@@ -7,7 +7,7 @@ const OnlineRestaurants = ({ data }) => {
       <p className="font-bold text-2xl">
         Restaurants with online food delievery in Mumbai
       </p>
-      <div className="flex flex-wrap gap-15 ">
+      <div className="flex flex-wrap gap-10 ">
         <Card data={data} />
       </div>
     </div>

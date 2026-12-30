@@ -3,7 +3,7 @@ const Discount = ({
     info: { header, offerLogo, couponCode },
   },
 }) => {
-  console.log(header, couponCode);
+  // console.log(header, couponCode);
   return (
     <div className="main w-[40%] h-[70%] border border-slate-400 shrink-0 flex p-4 gap-4 items-center rounded-2xl">
       <div className="logo w-[15%]">
