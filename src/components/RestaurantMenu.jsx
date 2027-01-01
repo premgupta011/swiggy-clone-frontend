@@ -229,7 +229,7 @@ const RestaurantMenu = () => {
             />
             <i className="fi fi-rr-search pt-0.5 relative right-7 top-1.5"></i>
           </div>
-          <div className="accordians">
+          <div className="accordians mt-15 ">
             {menuData.map(
               (
                 {
